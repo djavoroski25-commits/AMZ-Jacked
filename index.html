@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Jacked | Pre-Workout Picks</title>
+  <meta name="description" content="Amazon Jacked helps shoppers discover a standout pre-workout pick with a bold, simple landing page built for affiliate traffic.">
+  <style>
+    :root {
+      --bg: #0f0f10;
+      --panel: rgba(255, 255, 255, 0.06);
+      --panel-strong: rgba(255, 255, 255, 0.1);
+      --text: #f7f2e8;
+      --muted: #c2b8aa;
+      --line: rgba(255, 255, 255, 0.12);
+      --red: #f0442f;
+      --orange: #ff8b2b;
+      --gold: #ffd36b;
+      --shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Avenir Next", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255, 139, 43, 0.22), transparent 28%),
+        radial-gradient(circle at top right, rgba(240, 68, 47, 0.18), transparent 30%),
+        linear-gradient(180deg, #131314 0%, #0d0d0e 100%);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    svg {
+      max-width: 100%;
+      display: block;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(8, 8, 9, 0.74);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .topbar-inner,
+    .hero,
+    .section,
+    .footer-inner {
+      width: min(1140px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, var(--orange), var(--red));
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow);
+      font-size: 1.3rem;
+    }
+
+    .nav-cta {
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--orange), var(--red));
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(240, 68, 47, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-cta:hover,
+    .primary-button:hover,
+    .secondary-button:hover,
+    .product-button:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+      padding: 64px 0 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 211, 107, 0.28);
+      background: rgba(255, 211, 107, 0.08);
+      color: var(--gold);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    .hero h1 {
+      margin-top: 18px;
+      font-size: clamp(2.7rem, 6vw, 5.4rem);
+      line-height: 0.93;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero-copy p {
+      margin-top: 20px;
+      font-size: 1.08rem;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .primary-button,
+    .secondary-button,
+    .product-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 22px;
+      border-radius: 18px;
+      font-weight: 800;
+      transition: transform 0.2s ease;
+    }
+
+    .primary-button,
+    .product-button {
+      background: linear-gradient(135deg, var(--orange), var(--red));
+      color: #fff;
+      box-shadow: 0 14px 36px rgba(240, 68, 47, 0.35);
+    }
+
+    .secondary-button {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .proof-card,
+    .reason,
+    .product-card,
+    .quote-card,
+    .disclosure {
+      padding: 18px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .proof-card strong,
+    .reason strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    .proof-card span,
+    .reason span,
+    .disclosure p {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .hero-visual {
+      position: relative;
+      padding: 24px;
+      border-radius: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+        radial-gradient(circle at 50% 10%, rgba(255, 211, 107, 0.18), transparent 36%);
+      overflow: hidden;
+      min-height: 620px;
+    }
+
+    .hero-visual::before,
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(18px);
+      opacity: 0.45;
+    }
+
+    .hero-visual::before {
+      width: 180px;
+      height: 180px;
+      background: rgba(255, 139, 43, 0.35);
+      top: 24px;
+      right: 10px;
+    }
+
+    .hero-visual::after {
+      width: 150px;
+      height: 150px;
+      background: rgba(240, 68, 47, 0.3);
+      left: 10px;
+      bottom: 24px;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .badge-stack {
+      position: absolute;
+      z-index: 2;
+      display: grid;
+      gap: 12px;
+    }
+
+    .badge-stack.top {
+      top: 28px;
+      left: 26px;
+    }
+
+    .badge-stack.bottom {
+      right: 24px;
+      bottom: 28px;
+    }
+
+    .mini-badge {
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(7, 7, 8, 0.68);
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    .section {
+      padding: 34px 0;
+    }
+
+    .section-header {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      text-transform: uppercase;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 70ch;
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 26px;
+      align-items: center;
+      overflow: hidden;
+      padding: 28px;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03)),
+        rgba(255, 255, 255, 0.05);
+    }
+
+    .product-card h3 {
+      font-size: clamp(1.9rem, 3.5vw, 3rem);
+      text-transform: uppercase;
+      letter-spacing: -0.04em;
+      line-height: 0.96;
+    }
+
+    .product-card p {
+      margin-top: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .feature-list {
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .feature-list li {
+      padding-left: 18px;
+      position: relative;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .feature-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+    }
+
+    .product-side {
+      display: grid;
+      gap: 14px;
+    }
+
+    .stat-tile {
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat-tile strong {
+      display: block;
+      font-size: 1.65rem;
+      margin-bottom: 4px;
+    }
+
+    .stat-tile span {
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .quote-card {
+      text-align: center;
+      padding: 30px 24px;
+      background:
+        radial-gradient(circle at top, rgba(255, 211, 107, 0.14), transparent 45%),
+        var(--panel);
+    }
+
+    .quote-card p {
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+      line-height: 1.6;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .gallery-card {
+      padding: 22px;
+      border-radius: 28px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03)),
+        rgba(255, 255, 255, 0.04);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .gallery-card h3 {
+      margin-top: 16px;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .gallery-card p {
+      margin-top: 10px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .gallery-card .product-button {
+      margin-top: 16px;
+      width: 100%;
+    }
+
+    .product-visual {
+      border-radius: 22px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top, rgba(255, 211, 107, 0.25), transparent 36%),
+        linear-gradient(180deg, #2f170f 0%, #171113 100%);
+      min-height: 320px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .product-visual img {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .disclosure {
+      display: grid;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .disclosure h3 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+
+    footer {
+      padding: 16px 0 50px;
+    }
+
+    .footer-inner {
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .footer-inner strong {
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .product-card,
+      .reasons-grid,
+      .proof-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 34px;
+      }
+
+      .hero-visual {
+        min-height: auto;
+      }
+
+      .badge-stack.bottom {
+        position: static;
+        margin-top: 14px;
+      }
+
+      .badge-stack.top {
+        position: static;
+        margin-bottom: 14px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .button-row {
+        flex-direction: column;
+      }
+
+      .primary-button,
+      .secondary-button,
+      .product-button,
+      .nav-cta {
+        width: 100%;
+      }
+
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">AJ</span>
+        <span>Amazon Jacked</span>
+      </a>
+      <a class="nav-cta" href="https://www.amazon.com/dp/B0CKH2BCDV?tag=dylan09db-20" target="_blank" rel="nofollow sponsored noopener">See It On Amazon</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Pre-Workout Pick For The Grind</div>
+        <h1>Amazon Jacked</h1>
+        <p>
+          Built for lifters who want a simple place to check out a hard-hitting pre-workout without digging through
+          endless listings. This page keeps the message tight, the call-to-action clear, and the energy high.
+        </p>
+        <p>
+          If you want cleaner focus, gym-drive energy, and a no-fluff route to your next tub, this is the one to click.
+          Every button below sends shoppers straight to your RAW Essential Pre-Workout Amazon affiliate offer.
+        </p>
+        <div class="button-row">
+          <a class="primary-button" href="https://www.amazon.com/dp/B0CKH2BCDV?tag=dylan09db-20" target="_blank" rel="nofollow sponsored noopener">Shop The Pre-Workout</a>
+          <a class="secondary-button" href="#pick">Why It Hits</a>
+        </div>
+        <div class="proof-grid">
+          <div class="proof-card">
+            <strong>Fast-Hitting Energy</strong>
+            <span>Positioned for people chasing stronger training sessions, locked-in focus, and better gym momentum.</span>
+          </div>
+          <div class="proof-card">
+            <strong>Simple Affiliate Funnel</strong>
+            <span>Every major call-to-action points to the same Amazon link so the page stays focused on conversions.</span>
+          </div>
+          <div class="proof-card">
+            <strong>Original Branding</strong>
+            <span>A new visual direction built around “Amazon Jacked” instead of reusing the other site’s personal branding.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="badge-stack top">
+          <div class="mini-badge">Young lifting-man mascot</div>
+          <div class="mini-badge">Built for pre-workout traffic</div>
+        </div>
+        <div class="avatar-wrap" aria-label="Illustrated young lifting man mascot">
+          <svg viewBox="0 0 520 700" role="img" aria-label="Cartoon lifting man holding dumbbells">
+            <defs>
+              <linearGradient id="shirtGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff9a35"></stop>
+                <stop offset="100%" stop-color="#f0442f"></stop>
+              </linearGradient>
+              <linearGradient id="metalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f4ede2"></stop>
+                <stop offset="100%" stop-color="#968d84"></stop>
+              </linearGradient>
+              <linearGradient id="skinGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f0bc8c"></stop>
+                <stop offset="100%" stop-color="#cc865b"></stop>
+              </linearGradient>
+            </defs>
+
+            <ellipse cx="260" cy="650" rx="180" ry="26" fill="rgba(0,0,0,0.26)"></ellipse>
+
+            <g transform="translate(58 120)">
+              <circle cx="48" cy="160" r="30" fill="#262628"></circle>
+              <rect x="72" y="150" width="120" height="18" rx="9" fill="url(#metalGradient)"></rect>
+              <circle cx="202" cy="160" r="30" fill="#262628"></circle>
+              <circle cx="96" cy="160" r="18" fill="#444348"></circle>
+              <circle cx="154" cy="160" r="18" fill="#444348"></circle>
+            </g>
+
+            <g transform="translate(238 120)">
+              <circle cx="80" cy="160" r="30" fill="#262628"></circle>
+              <rect x="-12" y="150" width="120" height="18" rx="9" fill="url(#metalGradient)"></rect>
+              <circle cx="-22" cy="160" r="30" fill="#262628"></circle>
+              <circle cx="28" cy="160" r="18" fill="#444348"></circle>
+              <circle cx="84" cy="160" r="18" fill="#444348"></circle>
+            </g>
+
+            <path d="M198 158c17-20 48-31 67-31 24 0 47 10 60 27 9 12 13 27 13 48v25c0 8-7 15-15 15H194c-8 0-15-7-15-15v-18c0-20 4-37 19-51z" fill="#1b1b1d"></path>
+            <path d="M205 151c18-25 43-38 79-38 34 0 59 14 73 41-19-10-39-17-70-17-27 0-52 4-82 14z" fill="#262628"></path>
+
+            <ellipse cx="260" cy="216" rx="72" ry="88" fill="url(#skinGradient)"></ellipse>
+            <path d="M224 242c9 12 23 18 36 18 17 0 32-6 41-18" fill="none" stroke="#8a4a33" stroke-width="6" stroke-linecap="round"></path>
+            <circle cx="231" cy="206" r="7" fill="#1d1613"></circle>
+            <circle cx="291" cy="206" r="7" fill="#1d1613"></circle>
+            <path d="M228 187c10-8 21-11 33-9" fill="none" stroke="#1d1613" stroke-width="6" stroke-linecap="round"></path>
+            <path d="M292 178c13-1 22 1 31 9" fill="none" stroke="#1d1613" stroke-width="6" stroke-linecap="round"></path>
+            <path d="M257 205c-8 15-10 29-5 38 3 6 9 8 16 8" fill="none" stroke="#b46f4e" stroke-width="5" stroke-linecap="round"></path>
+
+            <path d="M179 341c20-35 57-54 81-54 28 0 61 14 84 54l36 175H140l39-175z" fill="url(#shirtGradient)"></path>
+            <path d="M201 334c19 12 37 17 61 17 22 0 42-5 59-17" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="6" stroke-linecap="round"></path>
+            <circle cx="261" cy="403" r="18" fill="rgba(255,255,255,0.16)"></circle>
+            <path d="M214 516h95c0 28-21 48-48 48-28 0-47-20-47-48z" fill="#101011" opacity="0.22"></path>
+
+            <path d="M164 341c-36 15-67 43-90 85-18 33-18 54-4 64 14 10 32 5 54-13 20-17 38-42 53-77l20-45-33-14z" fill="url(#skinGradient)"></path>
+            <path d="M357 341c37 15 67 43 90 85 18 33 18 54 4 64-14 10-32 5-54-13-20-17-38-42-53-77l-20-45 33-14z" fill="url(#skinGradient)"></path>
+            <path d="M137 408c20 4 40 16 59 31-17 23-34 39-53 50-8-3-14-8-18-14-5-8-2-20 12-37z" fill="#efb182"></path>
+            <path d="M384 439c20-15 40-27 59-31 14 17 17 29 12 37-4 6-10 11-18 14-19-11-36-27-53-50z" fill="#efb182"></path>
+
+            <path d="M194 515l-25 110c-5 23 11 39 34 39h23l20-133-52-16z" fill="#232326"></path>
+            <path d="M326 515l25 110c5 23-11 39-34 39h-23l-20-133 52-16z" fill="#232326"></path>
+            <rect x="187" y="656" width="74" height="24" rx="12" fill="#0f0f10"></rect>
+            <rect x="261" y="656" width="74" height="24" rx="12" fill="#0f0f10"></rect>
+
+            <path d="M184 283c15 25 47 40 76 40 29 0 59-14 77-40l16 44c-22 19-57 32-93 32-37 0-71-13-92-32l16-44z" fill="#d49367"></path>
+          </svg>
+        </div>
+        <div class="badge-stack bottom">
+          <div class="mini-badge">Original custom mascot art</div>
+          <div class="mini-badge">Brand name: Amazon Jacked</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Why This Page Works</h2>
+        <p>
+          The original site uses trust language, simple buttons, and direct product pushes. This version keeps the same
+          affiliate-page logic, but shifts the whole concept into a bold fitness angle that is branded around your own
+          offer instead of his personality or image.
+        </p>
+      </div>
+      <div class="reasons-grid">
+        <div class="reason">
+          <strong>Stronger niche match</strong>
+          <span>The copy focuses on gym energy, training intensity, and quick buyer action for pre-workout shoppers.</span>
+        </div>
+        <div class="reason">
+          <strong>Cleaner conversion path</strong>
+          <span>There is one main destination, one main goal, and repeated CTA placement so users always know what to do next.</span>
+        </div>
+        <div class="reason">
+          <strong>Upload-ready</strong>
+          <span>The page is fully self-contained in one HTML file, which makes it easy to drop onto your hosting setup.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pick">
+      <div class="product-card">
+        <div>
+          <div class="eyebrow">Featured Pick</div>
+          <h3>RAW Essential Pre-Workout</h3>
+          <p>
+            RAW Essential Pre-Workout gives this page a real product anchor while still keeping the copy clean and
+            conversion-focused. The section is written to support the energy and training angle without drifting into
+            risky, over-specific supplement claims.
+          </p>
+          <ul class="feature-list">
+            <li>Framed around energy, focus, and stronger gym-session momentum.</li>
+            <li>Multiple high-visibility buttons drive traffic to your RAW affiliate product page.</li>
+            <li>Clear headline and direct message built for cold social or short-form traffic.</li>
+          </ul>
+          <div class="button-row">
+            <a class="product-button" href="https://www.amazon.com/dp/B0CKH2BCDV?tag=dylan09db-20" target="_blank" rel="nofollow sponsored noopener">Buy On Amazon</a>
+          </div>
+        </div>
+        <div class="product-side">
+          <div class="stat-tile">
+            <strong>01</strong>
+            <span>One-link layout keeps attention on the main offer instead of splitting clicks.</span>
+          </div>
+          <div class="stat-tile">
+            <strong>Mobile First</strong>
+            <span>Designed to still look sharp when people land from TikTok, Reels, or Stories.</span>
+          </div>
+          <div class="stat-tile">
+            <strong>Easy To Edit</strong>
+            <span>All copy, colors, and buttons are in one file if you want quick tweaks later.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="quote-card">
+        <p>
+          “Train harder. Click faster. Keep the page simple enough to convert.”
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Product Gallery</h2>
+        <p>
+          These visuals give the page a stronger product-selling feel without showing price. Right now they support the
+          RAW Essential Pre-Workout offer without relying on scraped Amazon images.
+        </p>
+      </div>
+      <div class="gallery-grid">
+        <article class="gallery-card">
+          <div class="product-visual" aria-label="Pre-workout tub front view">
+            <img src="raw-essential-blue.png" alt="RAW Essential Pre-Workout Blue Raspberry tub">
+          </div>
+          <h3>Blue Raspberry</h3>
+          <p>A clean front-facing RAW Essential tub shot that gives the page a real product anchor right away.</p>
+          <a class="product-button" href="https://www.amazon.com/dp/B0CKH2BCDV?tag=dylan09db-20" target="_blank" rel="nofollow sponsored noopener">Buy Blue Raspberry</a>
+        </article>
+
+        <article class="gallery-card">
+          <div class="product-visual" aria-label="Pre-workout tub angled view">
+            <img src="raw-essential-watermelon.png" alt="RAW Essential Pre-Workout Sour Watermelon promo image">
+          </div>
+          <h3>Sour Watermelon</h3>
+          <p>A high-energy promo visual adds more flavor variety and makes the gallery feel more dynamic.</p>
+          <a class="product-button" href="https://www.amazon.com/dp/B0CKH2BCDV?tag=dylan09db-20" target="_blank" rel="nofollow sponsored noopener">Buy Sour Watermelon</a>
+        </article>
+
+        <article class="gallery-card">
+          <div class="product-visual" aria-label="Pre-workout tub with scoop scene">
+            <img src="raw-essential-grape.png" alt="RAW Essential Pre-Workout Grape tub">
+          </div>
+          <h3>Grape</h3>
+          <p>A third flavor image rounds out the gallery and gives the section a more complete product lineup feel.</p>
+          <a class="product-button" href="https://www.amazon.com/dp/B0CKH2BCDV?tag=dylan09db-20" target="_blank" rel="nofollow sponsored noopener">Buy Grape</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Before You Publish</h2>
+        <p>
+          Supplement pages usually perform better when they stay energetic without making medical claims. You can also
+          customize this with product-specific details, testimonials, or comparison cards later if you want the page to
+          feel more like a full review site.
+        </p>
+      </div>
+      <div class="disclosure">
+        <h3>Affiliate Disclosure</h3>
+        <p>
+          This page contains affiliate links. If someone buys through your links, you may earn a commission at no extra
+          cost to them.
+        </p>
+        <h3>Amazon Disclosure</h3>
+        <p>
+          As an Amazon Associate, you may earn from qualifying purchases.
+        </p>
+        <h3>Pricing Note</h3>
+        <p>
+          Prices and availability on Amazon can change at any time, so shoppers should always check the product page for
+          the latest details before buying.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <strong>Amazon Jacked</strong>
+      <span>One-page affiliate landing page for pre-workout traffic.</span>
+      <span>Primary affiliate URL: https://www.amazon.com/dp/B0CKH2BCDV?tag=dylan09db-20</span>
+    </div>
+  </footer>
+</body>
+</html>
